@@ -1,0 +1,123 @@
+<div class="grid grid-cols-[12.5rem_1fr] gap-4">
+  <!-- Palette: hier wird rausgezogen -->
+  <section>
+    <h3 class="text-muted-foreground mb-2 text-xs font-medium tracking-wide uppercase">Kanäle</h3>
+    <div
+      cdkDropList
+      cdkDropListSortingDisabled
+      [cdkDropListConnectedTo]="[xShelf, yShelf]"
+      class="flex flex-col gap-1.5"
+    >
+      @for (ch of channels(); track ch.key) {
+        <div
+          cdkDrag
+          [cdkDragData]="ch.key"
+          class="bg-secondary text-secondary-foreground hover:bg-secondary/80 inline-flex cursor-grab items-center gap-1.5 rounded-full px-3 py-1 text-sm transition-colors active:cursor-grabbing [&.cdk-drag-placeholder]:opacity-30 [&.cdk-drag-preview]:shadow-lg"
+        >
+          {{ ch.label }}
+          @if (ch.unit) {
+            <small class="text-muted-foreground text-xs">{{ ch.unit }}</small>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Achsen -->
+  <section class="flex flex-col gap-2">
+    <div
+      cdkDropList
+      #xShelf="cdkDropList"
+      (cdkDropListDropped)="dropOnX($event)"
+      class="border-input flex min-h-12 flex-wrap items-center gap-2 rounded-lg border-2 border-dashed p-2 transition-colors [&.cdk-drop-list-receiving]:border-primary [&.cdk-drop-list-receiving]:bg-accent/50"
+    >
+      <span class="w-6 font-semibold">X</span>
+      @if (widget().x; as x) {
+        <span
+          class="bg-secondary text-secondary-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm"
+        >
+          {{ label(x) }}
+          <button
+            type="button"
+            class="text-muted-foreground hover:text-foreground cursor-pointer"
+            [attr.aria-label]="'X-Kanal ' + label(x) + ' entfernen'"
+            (click)="clearX()"
+          >
+            ×
+          </button>
+        </span>
+      } @else {
+        <span class="text-muted-foreground text-sm">Kanal hierher ziehen</span>
+      }
+    </div>
+
+    <div
+      cdkDropList
+      #yShelf="cdkDropList"
+      (cdkDropListDropped)="dropOnY($event)"
+      class="border-input flex min-h-12 flex-wrap items-center gap-2 rounded-lg border-2 border-dashed p-2 transition-colors [&.cdk-drop-list-receiving]:border-primary [&.cdk-drop-list-receiving]:bg-accent/50"
+    >
+      <span class="w-6 font-semibold">Y</span>
+      @for (y of widget().y; track $index) {
+        <span
+          class="bg-secondary text-secondary-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm"
+        >
+          {{ label(y) }}
+          <button
+            type="button"
+            class="text-muted-foreground hover:text-foreground cursor-pointer"
+            [attr.aria-label]="'Y-Kanal ' + label(y) + ' entfernen'"
+            (click)="removeY($index)"
+          >
+            ×
+          </button>
+        </span>
+      } @empty {
+        <span class="text-muted-foreground text-sm">Kanäle hierher ziehen</span>
+      }
+    </div>
+  </section>
+
+  <!-- Ergebnis: vorerst nur Debug, bis der Chart dran ist -->
+  <section class="col-span-full flex flex-col gap-3">
+    <div class="bg-muted inline-flex w-fit rounded-lg p-1 text-sm">
+      <button
+        type="button"
+        class="cursor-pointer rounded-md px-3 py-1 transition-colors"
+        [class]="
+          widget().type === 'line'
+            ? 'bg-background text-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground'
+        "
+        (click)="setType('line')"
+      >
+        Linie
+      </button>
+      <button
+        type="button"
+        class="cursor-pointer rounded-md px-3 py-1 transition-colors"
+        [class]="
+          widget().type === 'scatter'
+            ? 'bg-background text-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground'
+        "
+        (click)="setType('scatter')"
+      >
+        Punkte
+      </button>
+    </div>
+
+    @if (lapData.isLoading()) {
+      <p class="text-muted-foreground text-sm">Lade Runde…</p>
+    }
+    @for (err of chartData().errors; track err) {
+      <p class="text-destructive text-sm">{{ err }}</p>
+    }
+
+    @if (chartData().series.length) {
+      <app-widget-chart [data]="chartData()" [type]="widget().type" [xLabel]="xLabel()" />
+    } @else {
+      <p class="text-muted-foreground text-sm">X- und Y-Kanal reinziehen</p>
+    }
+  </section>
+</div>

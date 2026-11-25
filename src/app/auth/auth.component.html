@@ -1,0 +1,22 @@
+<div class="row flex-center flex">
+  <div class="col-6 form-widget">
+    <h1 class="header">Lap Analyser</h1>
+    <p class="description">Mit Magic Link einloggen</p>
+
+    @if (sent()) {
+      <p>Check deine Mails für den Login-Link.</p>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <label for="email">Email</label>
+        <input z-input id="email" placeholder="Enter text" class="w-72" />
+        <button type="submit" class="button block" [disabled]="loading() || form.invalid">
+          {{ loading() ? 'Loading…' : 'Magic Link senden' }}
+        </button>
+      </form>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </div>
+</div>

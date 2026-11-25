@@ -1,0 +1,69 @@
+.builder {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+}
+.result {
+  grid-column: 1 / -1;
+}
+.chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #2a2f3a;
+  color: #fff;
+  cursor: grab;
+  small {
+    opacity: 0.6;
+  }
+  button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 2px dashed #555;
+  border-radius: 8px;
+}
+.shelf.cdk-drop-list-receiving {
+  border-color: #4caf50;
+}
+
+.shelf-label {
+  font-weight: bold;
+  width: 1.5rem;
+}
+.hint {
+  opacity: 0.5;
+}
+.error {
+  color: #e57373;
+}
+
+.cdk-drag-preview {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+.builder {
+  color: #1f2430;
+}
