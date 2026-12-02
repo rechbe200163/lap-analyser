@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
-import { TelemtryService } from '@/telemtry.service';
+import { TelemtryService } from '@/data/telemtry.service';
 import {
   CHANNEL_META,
   evaluateWidget,

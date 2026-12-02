@@ -1,0 +1,30 @@
+@if (tracks.isLoading()) {
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="h-32 animate-pulse rounded-xl bg-muted"></div>
+    }
+  </div>
+} @else if (tracks.error()) {
+  <p class="text-destructive">Tracks konnten nicht geladen werden.</p>
+} @else {
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    @for (track of tracks.value(); track track.id) {
+      <a [routerLink]="['/tracks', track.id]" class="block">
+      <z-card class="w-full hover:cursor-pointer">
+        <div class="flex items-center gap-4 px-2">
+          <div class="h-12 w-28 shrink-0 text-red-500">
+            <app-track-outline [points]="track.outline" />
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <p class="truncate font-medium">{{ track.track }}</p>
+            <p class="truncate text-sm text-muted-foreground">
+              {{ track.length_m!/ 1000 | number: '1.2-2' }} km
+            </p>
+          </div>
+        </div>
+      </z-card>
+      </a>
+    }
+  </div>
+}

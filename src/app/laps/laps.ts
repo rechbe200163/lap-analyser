@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, resource, signal } from '@angular/core';
-import { Lap, LapsService } from '../laps.service';
+import { Lap, LapsService } from '../data/laps.service';
 import { DecimalPipe } from '@angular/common';
-import { TelemtryService } from '../telemtry.service';
+import { TelemtryService } from '../data/telemtry.service';
 import { LapTimesChart } from '../lap-times-chart/lap-times-chart';
 import { WidgetBuilder } from '@/widget-builder/widget-builder';
 
@@ -9,7 +9,7 @@ import { WidgetBuilder } from '@/widget-builder/widget-builder';
   selector: 'app-laps',
   templateUrl: './laps.html',
   styleUrl: './laps.css',
-  imports: [DecimalPipe, LapTimesChart, WidgetBuilder],
+  imports: [DecimalPipe, WidgetBuilder],
 })
 export class Laps implements OnInit {
   private readonly lapsService = inject(LapsService);

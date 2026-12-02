@@ -2,7 +2,7 @@ import { Component, computed, input, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { NgxEchartsDirective } from 'ngx-echarts';
 import type { ECharts, EChartsOption, LineSeriesOption } from 'echarts';
-import { Telemetry } from '../telemtry.service';
+import { Telemetry } from '../data/telemtry.service';
 
 const Y_AXIS_WIDTH = 52; // linker Rand beider Grids → Plotbereiche fluchten
 

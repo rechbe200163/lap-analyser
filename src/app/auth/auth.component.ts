@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { SupabaseService } from '../supabase.service';
+import { SupabaseService } from '../core/supabase.service';
 
 @Component({
   selector: 'app-auth',

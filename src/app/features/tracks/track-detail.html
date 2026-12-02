@@ -1,0 +1,24 @@
+@if (trackWithCorners.value(); as track) {
+  <div class="flex flex-col gap-6">
+    <div class="flex items-baseline justify-between">
+      <h1 class="text-2xl font-semibold">{{ track.track }}</h1>
+      <span class="text-xl text-muted-foreground">{{ track.layout }}</span>
+    </div>
+
+    @if (sessions.value(); as sessions) {
+      <div class="flex flex-col gap-2">
+        @for (session of sessions; track session.id) {
+          <div class="flex justify-between rounded-lg border p-3">
+            <span>{{ session.session_type }}</span>
+            <span>{{ session.car }}</span>
+            <span class="tabular-nums">{{ session.lap_count }} Runden</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+} @else if (trackWithCorners.error()) {
+  <p class="text-destructive">Strecke konnte nicht geladen werden.</p>
+} @else {
+  <p class="text-muted-foreground">Lädt …</p>
+}

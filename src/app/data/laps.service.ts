@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { SupabaseService } from './supabase.service';
-import { Tables } from './database.types';
+import { SupabaseService } from '../core/supabase.service';
+import { Tables } from '@/core/database.types';
 
 export type Lap = Tables<'laps'>;
 
@@ -14,6 +14,12 @@ export class LapsService {
       .select('*, sessions(track, layout, car)')
       .order('recorded_at', { ascending: false });
 
+    if (error) throw error;
+    return data;
+  }
+
+  async getLapsBySession(sessionId: string): Promise<Lap[]> {
+    const { data, error } = await this.client.from('laps').select('*').eq('session_id', sessionId);
     if (error) throw error;
     return data;
   }

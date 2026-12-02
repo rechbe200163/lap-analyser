@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { SupabaseService } from './supabase.service';
-import { Tables } from './database.types';
+import { SupabaseService } from '../core/supabase.service';
+import { Tables } from '@/core/database.types';
 
 export interface LapChannels {
   distM: number[]; // Meter seit der Linie (~alle 3 m)

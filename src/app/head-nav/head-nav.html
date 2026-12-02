@@ -1,0 +1,10 @@
+<z-breadcrumb zLabel="Breadcrumb with dropdown">
+  <z-breadcrumb-item>
+    <a z-breadcrumb-link [routerLink]="['/']">Home</a>
+  </z-breadcrumb-item>
+  @for (breadcrumb of breadcrumbs(); track breadcrumb.url) {
+    <z-breadcrumb-item>
+      <a z-breadcrumb-link [routerLink]="[breadcrumb.url]">{{breadcrumb.label}}</a>
+    </z-breadcrumb-item>
+      }
+</z-breadcrumb>

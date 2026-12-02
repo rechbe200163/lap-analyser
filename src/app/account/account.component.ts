@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { User } from '@supabase/supabase-js';
-import { SupabaseService } from '../supabase.service';
+import { SupabaseService } from '../core/supabase.service';
 
 @Component({
   selector: 'app-account',

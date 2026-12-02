@@ -32,7 +32,7 @@ export class Sidebar15SidebarLeftComponent {
   ];
 
   protected readonly navMain: readonly Sidebar15NavItem[] = [
-    { title: 'Search', url: '#', icon: 'lucideSearch' },
+    { title: 'Tracks', url: '/tracks', icon: 'lucideRoute' },
     { title: 'Ask AI', url: '#', icon: 'lucideSparkles' },
     { title: 'Home', url: '#', icon: 'lucideHouse', isActive: true },
     { title: 'Inbox', url: '#', icon: 'lucideInbox', badge: '10' },
